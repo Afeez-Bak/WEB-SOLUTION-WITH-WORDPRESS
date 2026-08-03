@@ -1,4 +1,11 @@
-# WEB-SOLUTION-WITH-WORDPRESS
+<h1 align="center">
+WordPress Web Solution on AWS
+</h1>
+
+<p align="center">
+Production-style deployment of WordPress using AWS EC2, Apache, PHP-FPM, MySQL, Linux LVM and Amazon EBS.
+</p>
+
 
 # Project Overview
 
@@ -65,7 +72,7 @@ The objectives of this project were to:
 
 ![web server](<Images/2- web server.png>)
 
-2.  Create 3 Elastic Block Storage (EBS) and attch it to the web server EC2
+2.  Create 3 Elastic Block Storage (EBS) and attach it to the web server EC2
 
 ![ebs](<Images/3- ebs volume.png>)
 
@@ -206,7 +213,7 @@ sudo mkfs.ext4 /dev/webdata-vg/logs-lv
 
 ![format](<Images/21-format LV.png>)
 
-16. Create **/var/wwww/html** directory to store website files and **/home/recovery/logs** to store backup file of the log data
+16. Create **/var/www/html** directory to store website files and **/home/recovery/logs** to store backup file of the log data
 
 ```
 sudo mkdir -p /var/www/html
@@ -250,7 +257,7 @@ sudo blkid
 sudo vi /etc/fstab
 ```
 
-![fstac](Images/25-etc.fstac.png)
+![fstab](Images/25-etc.fstac.png)
 
 22. Test the configuration and reload the daemon
 
@@ -388,7 +395,7 @@ sudo mkfs.ext4 /dev/database-vg/logs-lv
 
 15.  Create **/db** directory to store data and **/home/recovery/logs** to store backup file of the log data
 
-16. Mount **/var/wwww/html** on **db-lv**
+16. Mount **/var/www/html** on **db-lv**
 
 17. backup all the files in the log directory **/var/log** into **/home/recovery/logs** before mounting the logs-lv file system
 
@@ -491,7 +498,7 @@ php -v
 ![alt text](<Images/51-php running.png>)
 
 
-7.  Configure SELinux plocies
+7.  Configure SELinux policies
    
 ```
 sudo setsebool -P httpd_can_network_connect_db 1
@@ -563,7 +570,7 @@ sudo systemctl start mysqld
 
 1.  Create database on mysql
    -    create new user on the database 
-   -    Grant all prviledges of the database to the user
+   -    Grant all priviledges of the database to the user
    -    flush priviledges
    -    show databases
 
@@ -690,3 +697,8 @@ Key lessons include:
 - Configuring secure remote MySQL access
 - Troubleshooting web server and database connectivity issues
 - Deploying and configuring WordPress in a Linux environment
+
+---
+# Conclusion
+This project demonstrates the deployment of a production-style WordPress application on AWS using a two-tier architecture. By separating the web and database layers, implementing Linux Logical Volume Manager (LVM), and configuring secure remote database access, I gained practical experience with Linux administration, AWS infrastructure, networking, and troubleshooting. The project also highlighted the importance of adapting deployment procedures to newer platform versions such as RHEL 10.
+
